@@ -1,8 +1,7 @@
-from qiskit_ibm_runtime import QiskitRuntimeService, SamplerV2
+import matplotlib.pyplot as plt
 from qiskit import QuantumCircuit, transpile
 from qiskit.visualization import plot_distribution
-import matplotlib.pyplot as plt
-
+from qiskit_ibm_runtime import QiskitRuntimeService, SamplerV2
 
 service = QiskitRuntimeService()
 

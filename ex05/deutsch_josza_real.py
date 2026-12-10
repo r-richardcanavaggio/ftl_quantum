@@ -1,8 +1,7 @@
-from qiskit_ibm_runtime import QiskitRuntimeService, Sampler
+import matplotlib.pyplot as plt
 from qiskit import QuantumCircuit, transpile
 from qiskit.visualization import plot_distribution
-import matplotlib.pyplot as plt
-
+from qiskit_ibm_runtime import QiskitRuntimeService, Sampler
 
 oracleBalanced = QuantumCircuit(4)
 oracleBalanced.x(range(3))
@@ -36,7 +35,7 @@ backend = service.least_busy()
 
 transpiled = transpile(circ, backend)
 
-sampler = SamplerV2(mode=backend)
+sampler = Sampler(mode=backend)
 job = sampler.run([transpiled], shots=500)
 result = job.result()
 counts = result[0].data['c'].get_counts()

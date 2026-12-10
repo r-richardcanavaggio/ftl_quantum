@@ -1,7 +1,7 @@
-from qiskit import QuantumCircuit, transpile
-from qiskit.visualization import plot_histogram, plot_distribution
-from qiskit_aer.primitives import SamplerV2
 import matplotlib.pyplot as plt
+from qiskit import QuantumCircuit
+from qiskit.visualization import plot_distribution
+from qiskit_aer.primitives import SamplerV2
 
 sampler = SamplerV2()
 
