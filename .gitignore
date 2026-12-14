@@ -1,2 +1,4 @@
 *.pdf
 .env
+.venv
+.ruff_cache
