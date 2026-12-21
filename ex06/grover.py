@@ -1,22 +1,22 @@
-from argparse import ArgumentParser, Namespace
 import logging
 import math
-from pathlib import Path
 import sys
+from argparse import ArgumentParser, Namespace
+from pathlib import Path
+from typing import Any
 
 import matplotlib.pyplot as plt
+import numpy as np
 from qiskit import QuantumCircuit, transpile
-from qiskit.circuit import AncillaRegister, ClassicalRegister, QuantumRegister, Gate
-from qiskit.circuit.library import CCZGate, CZGate, ZGate
+from qiskit.circuit import AncillaRegister, ClassicalRegister, Gate, QuantumRegister
 from qiskit.circuit.exceptions import CircuitError
+from qiskit.circuit.library import CCZGate, CZGate, ZGate
 from qiskit.exceptions import QiskitError
+from qiskit.providers import BackendV2
 from qiskit.visualization.counts_visualization import plot_distribution
 from qiskit_aer import AerSimulator
 from qiskit_aer.primitives import SamplerV2
 from qiskit_ibm_runtime import QiskitRuntimeService, Sampler
-from qiskit.providers import BackendV2
-import numpy as np
-from typing import Any
 
 logger = logging.getLogger(__name__)
 OUT_DIR = Path(__file__).parent / "output"
@@ -165,7 +165,8 @@ def get_backend(use_qpu: bool) -> tuple[BackendV2, Sampler | SamplerV2]:
 def run_experiment(qc: QuantumCircuit, run_obj: tuple[BackendV2, SamplerV2], num_shots: int) -> Any:
     transpiled = transpile(qc, run_obj[0], optimization_level=3)
 
-    print(transpiled.depth(lambda instr: len(instr.qubits) > 1))
+    two_qubit_depth = transpiled.depth(lambda instr: len(instr.qubits) > 1)
+    print(f"Transpiled 2-qubit gate depth: {two_qubit_depth}")
     sampler = run_obj[1]
     job = sampler.run([transpiled], shots=num_shots)
     result = job.result()
