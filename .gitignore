@@ -2,5 +2,6 @@
 .env
 .venv
 .ruff_cache
-notes
+notes.txt
 noise.py
+__pycache__
