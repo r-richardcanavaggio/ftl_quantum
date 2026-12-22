@@ -1,24 +1,48 @@
+from pathlib import Path
+from typing import Any
 
 import matplotlib.pyplot as plt
-from qiskit import QuantumCircuit
-from qiskit.visualization import plot_distribution
+from qiskit import QuantumCircuit, transpile
+from qiskit.visualization import plot_distribution, plot_histogram
+from qiskit_aer import AerSimulator
 from qiskit_aer.primitives import SamplerV2
 
-circ = QuantumCircuit(1, 1)
+OUT_DIR = Path(__file__).parent / "output"
 
-circ.h(0)
-circ.measure_all()
+def save_circuit(qc: QuantumCircuit, filename: str) -> None:
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    qc.draw("mpl")
+    plt.savefig(OUT_DIR / filename, format='svg', dpi=1200)
+    plt.close()
 
-circ.draw("mpl")
 
-sampler = SamplerV2()
-job = sampler.run([circ], shots=500)
+def save_figs(results: Any, filename: str = "results.svg") -> None:
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    plot_histogram(results, number_to_keep=5)
+    plt.savefig(OUT_DIR / filename, format='svg', dpi=1200)
+    plt.close()
+    plot_distribution(results, number_to_keep=5)
+    plt.savefig(OUT_DIR / "results_distrib.svg", format='svg', dpi=1200)
+    plt.close()
 
-result = job.result()
-counts = result[0].data['meas'].get_counts()
 
-# as_probabilities = dict((key, value / 500) for (key, value) in counts.items())
-# plot_histogram(as_probabilities)
-plot_distribution(counts)
+def build_circuit() -> QuantumCircuit:
+    qc = QuantumCircuit(1)
 
-plt.show()
+    qc.h(0)
+    qc.measure_all()
+
+    save_circuit(qc, "superposition.svg")
+    return qc
+
+
+def main():
+    qc = build_circuit()
+    transpiled = transpile(qc, AerSimulator())
+    job = SamplerV2().run([transpiled], shots=500)
+    result = job.result()
+    counts = result[0].data['meas'].get_counts()
+    save_figs(counts)
+
+if __name__ == "__main__":
+    main()
