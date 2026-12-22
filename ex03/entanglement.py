@@ -12,7 +12,7 @@ circ.cx(0, 1)
 circ.measure_all()
 
 circ.draw("mpl")
-
+    
 result = sampler.run([circ], shots=500).result()
 counts = result[0].data['meas'].get_counts()
 

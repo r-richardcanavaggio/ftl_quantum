@@ -162,7 +162,7 @@ def get_backend(use_qpu: bool) -> tuple[BackendV2, Sampler | SamplerV2]:
         return AerSimulator(), SamplerV2()
 
 
-def run_experiment(qc: QuantumCircuit, run_obj: tuple[BackendV2, SamplerV2], num_shots: int) -> Any:
+def run_experiment(qc: QuantumCircuit, run_obj: tuple[BackendV2, Sampler | SamplerV2], num_shots: int) -> Any:
     transpiled = transpile(qc, run_obj[0], optimization_level=3)
 
     two_qubit_depth = transpiled.depth(lambda instr: len(instr.qubits) > 1)
