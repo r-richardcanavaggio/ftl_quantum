@@ -1,6 +1,6 @@
 *This project has been created as part of the 42 advanced curriculum by rrichard*
 
-# ftl_Quantum
+# ftl_Quantum *(WiP)*
 
 ![Python](https://img.shields.io/badge/Python-3.15%2B-3776AB?style=flat&logo=python&logoColor=white)
 ![Type Checked](https://img.shields.io/badge/Mypy-Strict%20Verified-blue?style=flat)
@@ -8,7 +8,7 @@
 
 ## Description
 
-This project is an introduction to quantum computing. 
+This project is an introduction to quantum computing. *(WIP)*
 
 ## Resources
 
